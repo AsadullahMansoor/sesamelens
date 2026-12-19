@@ -1,0 +1,319 @@
+{
+  "schema_version": "sesamelens.v1",
+  "generated_at_utc": "2026-12-23T20:37:20.503503+00:00",
+  "engine_mode": "deterministic_preflight_stdlib",
+  "document": {
+    "title": "Customer Support Tier-2 Escalation & AI Copilot Playbook",
+    "department": "Customer Success",
+    "word_count": 378,
+    "section_count": 7,
+    "target_course_minutes": 15
+  },
+  "data_governance_pii": {
+    "total_sensitive_tokens": 3,
+    "findings": [
+      {
+        "category": "email",
+        "severity": "high",
+        "count": 2,
+        "samples_masked": [
+          "ad...om",
+          "es...le"
+        ]
+      },
+      {
+        "category": "phone",
+        "severity": "medium",
+        "count": 1,
+        "samples_masked": [
+          "41...72"
+        ]
+      }
+    ],
+    "redacted_preview_chars": 2644
+  },
+  "workforce_reinvention_7_stages": [
+    {
+      "stage": "Align & Prepare",
+      "description": "Executive mandate, foundational AI literacy, and readiness",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "objective",
+        "onboarding"
+      ]
+    },
+    {
+      "stage": "Discover Use Cases",
+      "description": "Role-specific AI opportunities and task candidates",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "workflow",
+        "copilot"
+      ]
+    },
+    {
+      "stage": "Decide & Govern",
+      "description": "Compliance guardrails, PII protection, escalation, and policies",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "compliance",
+        "human"
+      ]
+    },
+    {
+      "stage": "Design Workflows",
+      "description": "Human+AI handoffs, checklists, triage steps, and controls",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "review",
+        "triage",
+        "handoff",
+        "step",
+        "sev-1"
+      ]
+    },
+    {
+      "stage": "Activate & Train",
+      "description": "Role-based training, huddles, SOP enablement, and rollout",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "course",
+        "translation",
+        "playbook",
+        "onboarding"
+      ]
+    },
+    {
+      "stage": "Prove Impact",
+      "description": "Metrics, ROI, SLAs, QA scorecards, and adoption tracking",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "rate",
+        "scorecard",
+        "sla",
+        "csat",
+        "mttr",
+        "accuracy"
+      ]
+    },
+    {
+      "stage": "Scale & Sustain",
+      "description": "Continuous improvement, periodic reviews, and global sustainment",
+      "score": 20,
+      "status": "gap",
+      "matched_signals": [
+        "update"
+      ]
+    }
+  ],
+  "build_vs_buy_triage": {
+    "recommended_split_percent": {
+      "build_custom_in_simon": 67,
+      "source_from_marketplace": 33
+    },
+    "estimated_sme_hours_saved": 5.4,
+    "formula_note": "1.8 SME authoring hours saved per universal topic sourced from Marketplace instead of rebuilt.",
+    "simon_custom_modules": [
+      {
+        "section_title": "Customer Support Tier-2 Escalation & AI Copilot Playbook",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 13
+      },
+      {
+        "section_title": "1. Objective",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 33
+      },
+      {
+        "section_title": "2. Triage Severity Definitions",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 72
+      },
+      {
+        "section_title": "3. Responsible AI Copilot Workflow",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 63
+      },
+      {
+        "section_title": "4. Communication & Empathy Standards",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 57
+      },
+      {
+        "section_title": "5. Escalation Handoff Packet",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 40
+      }
+    ],
+    "marketplace_recommendations": [
+      {
+        "topic": "AI Literacy & Responsible Use",
+        "marketplace_category": "Foundational AI & Workforce Reinvention",
+        "signals": [
+          "prompt",
+          "copilot"
+        ],
+        "rationale": "Introductory AI fluency is universal \u2014 source from Marketplace instead of authoring from scratch."
+      },
+      {
+        "topic": "Data Privacy & Cybersecurity",
+        "marketplace_category": "Cybersecurity & Compliance",
+        "signals": [
+          "sso",
+          "bearer token"
+        ],
+        "rationale": "Regulated security habits are standardized across enterprises and regularly updated by publishers."
+      },
+      {
+        "topic": "Customer Empathy & Communication",
+        "marketplace_category": "Customer Service & Power Skills",
+        "signals": [
+          "empathy",
+          "frustrated customer",
+          "csat",
+          "clarity",
+          "communication"
+        ],
+        "rationale": "Interpersonal communication courses shine in publisher-vetted video libraries."
+      }
+    ]
+  },
+  "localization_audit": {
+    "target_languages": 18,
+    "readiness_score": 49,
+    "idiom_flags": [
+      {
+        "phrase": "hot potato",
+        "matched_text": "hot potato",
+        "suggested_plain_rewrite": "repeatedly passed between teams"
+      }
+    ],
+    "long_sentence_count": 5,
+    "long_sentence_examples": [
+      "Objective\nThis playbook defines how Tier-2 Support Specialists diagnose complex enterprise LMS integration issues, collaborate with Engineering, and responsibly use our internal AI ticket-summarization copilot to reduce resolution time without compromising empathy or accuracy.",
+      "Responsible AI Copilot Workflow\nUse the AI copilot to condense long 30-message email threads into a 5-bullet timeline, highlight customer sentiment shifts, and retrieve matching knowledge-base articles."
+    ],
+    "acronyms_to_define_in_glossary": [
+      "AICC",
+      "CSAT",
+      "CX-204",
+      "LMS",
+      "MTTR",
+      "PB",
+      "SCORM",
+      "SEV-1",
+      "SEV-2",
+      "SEV-3"
+    ],
+    "translation_effort_note": "Pre-clearing 1 idiom(s) and defining 13 acronym(s) avoids rework across 18 target language(s) in Simon."
+  },
+  "simon_blueprint": {
+    "target_minutes": 15,
+    "modules": [
+      {
+        "module": 1,
+        "title": "Customer Support Tier-2 Escalation & AI Copilot Playbook",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 2,
+        "title": "1. Objective",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 3,
+        "title": "2. Triage Severity Definitions",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 4,
+        "title": "3. Responsible AI Copilot Workflow",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 5,
+        "title": "4. Communication & Empathy Standards",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      }
+    ],
+    "grounded_quiz_items": [
+      {
+        "id": "Q1",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Never let the copilot send an unreviewed reply to a frustrated customer or promise custom engineering timelines.",
+        "correct_option": "Follow the stated rule: Never let the copilot send an unreviewed reply to a frustrated customer or promise custom engineering timelines.",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q2",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Every Jira escalation to Core Engineering must include: tenant ID (masked where sensitive), exact timestamps in UTC, reproduction steps, anonymized network log snippet, and business impact (number of affected learners and upcoming compliance deadline).",
+        "correct_option": "Follow the stated rule: Every Jira escalation to Core Engineering must include: tenant ID (masked where sensitive), exact timestamps in UTC, reproduction steps, ano...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      }
+    ]
+  },
+  "eval_rubric": {
+    "score": "6/8",
+    "pass_rate_percent": 75,
+    "checks": [
+      {
+        "criterion": "PII Redaction Gate Executed",
+        "passed": true,
+        "detail": "3 sensitive token(s) masked before any LLM step."
+      },
+      {
+        "criterion": "Minimum Source Substance (>=150 words)",
+        "passed": true,
+        "detail": "Document has 378 words."
+      },
+      {
+        "criterion": "Governance Signal Present (Stage 3 >= 50)",
+        "passed": false,
+        "detail": "Verifies guardrails/human accountability exist."
+      },
+      {
+        "criterion": "Impact Measurement Defined (Stage 6 >= 35)",
+        "passed": true,
+        "detail": "Checks for KPIs/SLAs/metrics."
+      },
+      {
+        "criterion": "Cross-Stage Coverage (>=5 of 7 stages)",
+        "passed": true,
+        "detail": "6/7 Workforce Reinvention stages represented."
+      },
+      {
+        "criterion": "Localization Ready (>=75/100)",
+        "passed": false,
+        "detail": "Readiness score: 49/100."
+      },
+      {
+        "criterion": "Grounded Quiz Items Extracted (>=2)",
+        "passed": true,
+        "detail": "Extracted 2 rule-grounded check(s)."
+      },
+      {
+        "criterion": "Deterministic + Reproducible Output",
+        "passed": true,
+        "detail": "Schema contract generated without opaque hallucinated facts."
+      }
+    ]
+  }
+}

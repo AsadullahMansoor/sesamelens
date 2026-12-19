@@ -1,0 +1,391 @@
+{
+  "schema_version": "sesamelens.v1",
+  "generated_at_utc": "2026-12-23T20:37:18.913491+00:00",
+  "engine_mode": "deterministic_preflight_stdlib",
+  "document": {
+    "title": "Enterprise Generative AI Acceptable Use Policy",
+    "department": "Legal & IT",
+    "word_count": 417,
+    "section_count": 7,
+    "target_course_minutes": 15
+  },
+  "data_governance_pii": {
+    "total_sensitive_tokens": 7,
+    "findings": [
+      {
+        "category": "email",
+        "severity": "high",
+        "count": 2,
+        "samples_masked": [
+          "ma...om",
+          "le...le"
+        ]
+      },
+      {
+        "category": "ssn",
+        "severity": "critical",
+        "count": 1,
+        "samples_masked": [
+          "12...89"
+        ]
+      },
+      {
+        "category": "api_key",
+        "severity": "critical",
+        "count": 1,
+        "samples_masked": [
+          "sk...8e"
+        ]
+      },
+      {
+        "category": "phone",
+        "severity": "medium",
+        "count": 1,
+        "samples_masked": [
+          "50...94"
+        ]
+      },
+      {
+        "category": "ipv4",
+        "severity": "medium",
+        "count": 1,
+        "samples_masked": [
+          "10...92"
+        ]
+      },
+      {
+        "category": "currency_amount",
+        "severity": "low",
+        "count": 1,
+        "samples_masked": [
+          "$4...00"
+        ]
+      }
+    ],
+    "redacted_preview_chars": 2933
+  },
+  "workforce_reinvention_7_stages": [
+    {
+      "stage": "Align & Prepare",
+      "description": "Executive mandate, foundational AI literacy, and readiness",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "purpose",
+        "leadership",
+        "literacy",
+        "onboarding",
+        "alignment",
+        "sponsor",
+        "expectations"
+      ]
+    },
+    {
+      "stage": "Discover Use Cases",
+      "description": "Role-specific AI opportunities and task candidates",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "workflow",
+        "summarize",
+        "draft",
+        "brainstorm"
+      ]
+    },
+    {
+      "stage": "Decide & Govern",
+      "description": "Compliance guardrails, PII protection, escalation, and policies",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "policy",
+        "approved",
+        "confidential",
+        "compliance",
+        "audit",
+        "security",
+        "human",
+        "escalate",
+        "governance"
+      ]
+    },
+    {
+      "stage": "Design Workflows",
+      "description": "Human+AI handoffs, checklists, triage steps, and controls",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "review",
+        "verify"
+      ]
+    },
+    {
+      "stage": "Activate & Train",
+      "description": "Role-based training, huddles, SOP enablement, and rollout",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "training",
+        "huddle",
+        "show-and-tell",
+        "onboarding"
+      ]
+    },
+    {
+      "stage": "Prove Impact",
+      "description": "Metrics, ROI, SLAs, QA scorecards, and adoption tracking",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "track",
+        "rate",
+        "time saved",
+        "accuracy",
+        "audit log"
+      ]
+    },
+    {
+      "stage": "Scale & Sustain",
+      "description": "Continuous improvement, periodic reviews, and global sustainment",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "quarter",
+        "continuous",
+        "update",
+        "global",
+        "cadence",
+        "emerge",
+        "improve"
+      ]
+    }
+  ],
+  "build_vs_buy_triage": {
+    "recommended_split_percent": {
+      "build_custom_in_simon": 60,
+      "source_from_marketplace": 40
+    },
+    "estimated_sme_hours_saved": 7.2,
+    "formula_note": "1.8 SME authoring hours saved per universal topic sourced from Marketplace instead of rebuilt.",
+    "simon_custom_modules": [
+      {
+        "section_title": "Enterprise Generative AI Acceptable Use Policy",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 13
+      },
+      {
+        "section_title": "1. Purpose and Executive Alignment",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 47
+      },
+      {
+        "section_title": "2. Approved Tools and Data Classification",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 53
+      },
+      {
+        "section_title": "3. Human-in-the-Loop Governance and Review Rules",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 58
+      },
+      {
+        "section_title": "4. Practical Role-Based Workflows",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 81
+      },
+      {
+        "section_title": "6. Measuring Adoption and Continuous Improvement",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 34
+      }
+    ],
+    "marketplace_recommendations": [
+      {
+        "topic": "AI Literacy & Responsible Use",
+        "marketplace_category": "Foundational AI & Workforce Reinvention",
+        "signals": [
+          "generative ai",
+          "prompt",
+          "ai literacy",
+          "bias",
+          "copyright"
+        ],
+        "rationale": "Introductory AI fluency is universal \u2014 source from Marketplace instead of authoring from scratch."
+      },
+      {
+        "topic": "Data Privacy & Cybersecurity",
+        "marketplace_category": "Cybersecurity & Compliance",
+        "signals": [
+          "api key",
+          "password",
+          "ssn",
+          "confidential",
+          "card number"
+        ],
+        "rationale": "Regulated security habits are standardized across enterprises and regularly updated by publishers."
+      },
+      {
+        "topic": "Customer Empathy & Communication",
+        "marketplace_category": "Customer Service & Power Skills",
+        "signals": [
+          "clarity"
+        ],
+        "rationale": "Interpersonal communication courses shine in publisher-vetted video libraries."
+      },
+      {
+        "topic": "Financial Controls & Ethics",
+        "marketplace_category": "Finance, Audit & Ethics",
+        "signals": [
+          "audit"
+        ],
+        "rationale": "General anti-fraud and audit principles come from Marketplace; dollar thresholds stay in Simon."
+      }
+    ]
+  },
+  "localization_audit": {
+    "target_languages": 70,
+    "readiness_score": 63,
+    "idiom_flags": [
+      {
+        "phrase": "move the needle",
+        "matched_text": "move the needle",
+        "suggested_plain_rewrite": "create measurable progress"
+      },
+      {
+        "phrase": "boil the ocean",
+        "matched_text": "boiling the ocean",
+        "suggested_plain_rewrite": "try to solve everything at once"
+      },
+      {
+        "phrase": "deep end without a paddle",
+        "matched_text": "deep end without a paddle",
+        "suggested_plain_rewrite": "without preparation or support"
+      }
+    ],
+    "long_sentence_count": 1,
+    "long_sentence_examples": [
+      "Purpose and Executive Alignment\nThis policy establishes clear expectations for how employees use generative AI tools to improve productivity while protecting company data, customer trust, and intellectual property."
+    ],
+    "acronyms_to_define_in_glossary": [
+      "AMOUNT",
+      "API",
+      "IT-2026",
+      "POL",
+      "SSN"
+    ],
+    "translation_effort_note": "Pre-clearing 3 idiom(s) and defining 5 acronym(s) avoids rework across 70 target language(s) in Simon."
+  },
+  "simon_blueprint": {
+    "target_minutes": 15,
+    "modules": [
+      {
+        "module": 1,
+        "title": "Enterprise Generative AI Acceptable Use Policy",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 2,
+        "title": "1. Purpose and Executive Alignment",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 3,
+        "title": "2. Approved Tools and Data Classification",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 4,
+        "title": "3. Human-in-the-Loop Governance and Review Rules",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 5,
+        "title": "4. Practical Role-Based Workflows",
+        "minutes": 3,
+        "delivery": "Simon Interactive Micro-Module"
+      }
+    ],
+    "grounded_quiz_items": [
+      {
+        "id": "Q1",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Do not paste confidential customer records, passwords, API keys, payment card numbers, or regulated personal data into unapproved public chatbots.",
+        "correct_option": "Follow the stated rule: Do not paste confidential customer records, passwords, API keys, payment card numbers, or regulated personal data into unapproved public cha...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q2",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "For example, never submit strings like SSN [REDACTED_SSN], personal tokens like [REDACTED_API_KEY], or customer emails such as [REDACTED_EMAIL] into external consumer tools.",
+        "correct_option": "Follow the stated rule: For example, never submit strings like SSN [REDACTED_SSN], personal tokens like [REDACTED_API_KEY], or customer emails such as [REDACTED_EMA...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q3",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Every customer-facing email, contract clause, financial forecast, or hiring recommendation generated with AI assistance must be reviewed and approved by a qualified team member before release.",
+        "correct_option": "Follow the stated rule: Every customer-facing email, contract clause, financial forecast, or hiring recommendation generated with AI assistance must be reviewed and...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      }
+    ]
+  },
+  "eval_rubric": {
+    "score": "7/8",
+    "pass_rate_percent": 88,
+    "checks": [
+      {
+        "criterion": "PII Redaction Gate Executed",
+        "passed": true,
+        "detail": "7 sensitive token(s) masked before any LLM step."
+      },
+      {
+        "criterion": "Minimum Source Substance (>=150 words)",
+        "passed": true,
+        "detail": "Document has 417 words."
+      },
+      {
+        "criterion": "Governance Signal Present (Stage 3 >= 50)",
+        "passed": true,
+        "detail": "Verifies guardrails/human accountability exist."
+      },
+      {
+        "criterion": "Impact Measurement Defined (Stage 6 >= 35)",
+        "passed": true,
+        "detail": "Checks for KPIs/SLAs/metrics."
+      },
+      {
+        "criterion": "Cross-Stage Coverage (>=5 of 7 stages)",
+        "passed": true,
+        "detail": "7/7 Workforce Reinvention stages represented."
+      },
+      {
+        "criterion": "Localization Ready (>=75/100)",
+        "passed": false,
+        "detail": "Readiness score: 63/100."
+      },
+      {
+        "criterion": "Grounded Quiz Items Extracted (>=2)",
+        "passed": true,
+        "detail": "Extracted 3 rule-grounded check(s)."
+      },
+      {
+        "criterion": "Deterministic + Reproducible Output",
+        "passed": true,
+        "detail": "Schema contract generated without opaque hallucinated facts."
+      }
+    ]
+  }
+}

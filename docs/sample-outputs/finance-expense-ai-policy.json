@@ -1,0 +1,331 @@
+{
+  "schema_version": "sesamelens.v1",
+  "generated_at_utc": "2026-12-23T20:37:21.684766+00:00",
+  "engine_mode": "deterministic_preflight_stdlib",
+  "document": {
+    "title": "Finance Expense Approval & AI Copilot Policy",
+    "department": "Finance & FP&A",
+    "word_count": 332,
+    "section_count": 7,
+    "target_course_minutes": 12
+  },
+  "data_governance_pii": {
+    "total_sensitive_tokens": 5,
+    "findings": [
+      {
+        "category": "email",
+        "severity": "high",
+        "count": 1,
+        "samples_masked": [
+          "ap...le"
+        ]
+      },
+      {
+        "category": "currency_amount",
+        "severity": "low",
+        "count": 4,
+        "samples_masked": [
+          "$2...00",
+          "$2...00",
+          "$2...00"
+        ]
+      }
+    ],
+    "redacted_preview_chars": 2247
+  },
+  "workforce_reinvention_7_stages": [
+    {
+      "stage": "Align & Prepare",
+      "description": "Executive mandate, foundational AI literacy, and readiness",
+      "score": 20,
+      "status": "gap",
+      "matched_signals": [
+        "purpose"
+      ]
+    },
+    {
+      "stage": "Discover Use Cases",
+      "description": "Role-specific AI opportunities and task candidates",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "workflow",
+        "detect",
+        "ocr",
+        "copilot",
+        "anomaly",
+        "assist"
+      ]
+    },
+    {
+      "stage": "Decide & Govern",
+      "description": "Compliance guardrails, PII protection, escalation, and policies",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "policy",
+        "compliance",
+        "audit",
+        "prohibited",
+        "security",
+        "human"
+      ]
+    },
+    {
+      "stage": "Design Workflows",
+      "description": "Human+AI handoffs, checklists, triage steps, and controls",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "review",
+        "verify",
+        "threshold",
+        "approval"
+      ]
+    },
+    {
+      "stage": "Activate & Train",
+      "description": "Role-based training, huddles, SOP enablement, and rollout",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "training",
+        "refresher"
+      ]
+    },
+    {
+      "stage": "Prove Impact",
+      "description": "Metrics, ROI, SLAs, QA scorecards, and adoption tracking",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "metric",
+        "track",
+        "rate",
+        "accuracy"
+      ]
+    },
+    {
+      "stage": "Scale & Sustain",
+      "description": "Continuous improvement, periodic reviews, and global sustainment",
+      "score": 20,
+      "status": "gap",
+      "matched_signals": [
+        "quarter"
+      ]
+    }
+  ],
+  "build_vs_buy_triage": {
+    "recommended_split_percent": {
+      "build_custom_in_simon": 67,
+      "source_from_marketplace": 33
+    },
+    "estimated_sme_hours_saved": 5.4,
+    "formula_note": "1.8 SME authoring hours saved per universal topic sourced from Marketplace instead of rebuilt.",
+    "simon_custom_modules": [
+      {
+        "section_title": "Finance Expense Approval & AI Copilot Policy",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 13
+      },
+      {
+        "section_title": "1. Purpose",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 31
+      },
+      {
+        "section_title": "2. Approval Thresholds and Controls",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 70
+      },
+      {
+        "section_title": "3. AI-Assisted Receipt & Policy Checks",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 74
+      },
+      {
+        "section_title": "4. Audit Readiness & Escalation",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 46
+      },
+      {
+        "section_title": "6. Metrics Tracked",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 19
+      }
+    ],
+    "marketplace_recommendations": [
+      {
+        "topic": "AI Literacy & Responsible Use",
+        "marketplace_category": "Foundational AI & Workforce Reinvention",
+        "signals": [
+          "copilot"
+        ],
+        "rationale": "Introductory AI fluency is universal \u2014 source from Marketplace instead of authoring from scratch."
+      },
+      {
+        "topic": "Data Privacy & Cybersecurity",
+        "marketplace_category": "Cybersecurity & Compliance",
+        "signals": [
+          "card number"
+        ],
+        "rationale": "Regulated security habits are standardized across enterprises and regularly updated by publishers."
+      },
+      {
+        "topic": "Financial Controls & Ethics",
+        "marketplace_category": "Finance, Audit & Ethics",
+        "signals": [
+          "expense",
+          "audit",
+          "procurement",
+          "invoice",
+          "vat",
+          "internal control",
+          "reimbursement",
+          "gl code"
+        ],
+        "rationale": "General anti-fraud and audit principles come from Marketplace; dollar thresholds stay in Simon."
+      }
+    ]
+  },
+  "localization_audit": {
+    "target_languages": 12,
+    "readiness_score": 67,
+    "idiom_flags": [
+      {
+        "phrase": "hits the fan",
+        "matched_text": "hits the fan",
+        "suggested_plain_rewrite": "becomes urgent or chaotic"
+      }
+    ],
+    "long_sentence_count": 3,
+    "long_sentence_examples": [
+      "Purpose\nThis policy explains how employees submit travel, software, and training expenses, how approvers validate compliance, and how Finance uses AI-assisted anomaly detection to speed up reimbursements while preserving strict internal controls.",
+      "- Software or SaaS subscriptions over [AMOUNT] require IT Security review, Procurement sign-off, and FP&A budget approval before purchase\u2014no exceptions, even if a vendor offers a limited-time discount."
+    ],
+    "acronyms_to_define_in_glossary": [
+      "AMOUNT",
+      "FIN-09",
+      "FP",
+      "GL",
+      "OCR",
+      "POL",
+      "VAT",
+      "VP"
+    ],
+    "translation_effort_note": "Pre-clearing 1 idiom(s) and defining 8 acronym(s) avoids rework across 12 target language(s) in Simon."
+  },
+  "simon_blueprint": {
+    "target_minutes": 12,
+    "modules": [
+      {
+        "module": 1,
+        "title": "Finance Expense Approval & AI Copilot Policy",
+        "minutes": 2,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 2,
+        "title": "1. Purpose",
+        "minutes": 2,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 3,
+        "title": "2. Approval Thresholds and Controls",
+        "minutes": 2,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 4,
+        "title": "3. AI-Assisted Receipt & Policy Checks",
+        "minutes": 2,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 5,
+        "title": "4. Audit Readiness & Escalation",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      }
+    ],
+    "grounded_quiz_items": [
+      {
+        "id": "Q1",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Split invoices designed to sidestep approval tiers are prohibited and flagged for audit review.",
+        "correct_option": "Follow the stated rule: Split invoices designed to sidestep approval tiers are prohibited and flagged for audit review.",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q2",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "AI flags indicate items for human review; the system never automatically denies an employee reimbursement without a Finance analyst verifying the receipt and context.",
+        "correct_option": "Follow the stated rule: AI flags indicate items for human review; the system never automatically denies an employee reimbursement without a Finance analyst verifyin...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q3",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Do not upload raw corporate card images showing full 16-digit card numbers, bank routing numbers, or personal home addresses to unapproved third-party apps.",
+        "correct_option": "Follow the stated rule: Do not upload raw corporate card images showing full 16-digit card numbers, bank routing numbers, or personal home addresses to unapproved t...",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      }
+    ]
+  },
+  "eval_rubric": {
+    "score": "7/8",
+    "pass_rate_percent": 88,
+    "checks": [
+      {
+        "criterion": "PII Redaction Gate Executed",
+        "passed": true,
+        "detail": "5 sensitive token(s) masked before any LLM step."
+      },
+      {
+        "criterion": "Minimum Source Substance (>=150 words)",
+        "passed": true,
+        "detail": "Document has 332 words."
+      },
+      {
+        "criterion": "Governance Signal Present (Stage 3 >= 50)",
+        "passed": true,
+        "detail": "Verifies guardrails/human accountability exist."
+      },
+      {
+        "criterion": "Impact Measurement Defined (Stage 6 >= 35)",
+        "passed": true,
+        "detail": "Checks for KPIs/SLAs/metrics."
+      },
+      {
+        "criterion": "Cross-Stage Coverage (>=5 of 7 stages)",
+        "passed": true,
+        "detail": "5/7 Workforce Reinvention stages represented."
+      },
+      {
+        "criterion": "Localization Ready (>=75/100)",
+        "passed": false,
+        "detail": "Readiness score: 67/100."
+      },
+      {
+        "criterion": "Grounded Quiz Items Extracted (>=2)",
+        "passed": true,
+        "detail": "Extracted 3 rule-grounded check(s)."
+      },
+      {
+        "criterion": "Deterministic + Reproducible Output",
+        "passed": true,
+        "detail": "Schema contract generated without opaque hallucinated facts."
+      }
+    ]
+  }
+}
