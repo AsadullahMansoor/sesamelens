@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SesameLens — 12-Slide Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --frost: #f4f6f8;
+      --glass: #ffffff;
+      --ink: #111618;
+      --graphite: #4b585e;
+      --pine: #0e5a4c;
+      --vermilion: #b44318;
+      --rule: rgba(17, 22, 24, 0.14);
+      --rule-dark: rgba(244, 246, 248, 0.2);
+      --pine-wash: rgba(14, 90, 76, 0.08);
+      --vermilion-wash: rgba(180, 67, 24, 0.09);
+      --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--frost);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .deck-stage {
+      width: min(1184px, 100%);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background: var(--glass);
+      border: 1px solid rgba(17, 22, 24, 0.22);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 64px 40px;
+      background: var(--glass);
+      color: var(--ink);
+    }
+    .slide.active { display: flex; }
+
+    .slide.theme-ink {
+      background: var(--ink);
+      color: var(--glass);
+    }
+    .slide.theme-ink h1,
+    .slide.theme-ink h2,
+    .slide.theme-ink h3,
+    .slide.theme-ink strong { color: var(--glass); }
+    .slide.theme-ink p,
+    .slide.theme-ink li { color: rgba(244, 246, 248, 0.86); }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin: 0;
+      max-width: 19ch;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.7vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .theme-ink .slide-top { border-bottom-color: var(--rule-dark); }
+
+    .slide-index {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--graphite);
+      white-space: nowrap;
+    }
+    .theme-ink .slide-index { color: rgba(244, 246, 248, 0.72); }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+
+    /* Open hairline blocks — NO card boxes! */
+    .col-rule {
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+    }
+    .col-rule.pine { border-top-color: var(--pine); }
+    .col-rule.vermilion { border-top-color: var(--vermilion); }
+    .theme-ink .col-rule { border-top-color: rgba(244, 246, 248, 0.45); }
+
+    .big-num {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .big-num.pine { color: var(--pine); }
+    .theme-ink .big-num { color: var(--glass); }
+
+    .split-optical {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      gap: 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .split-half {
+      padding: 24px;
+    }
+    .split-half.after { background: var(--frost); }
+    .split-bar { background: var(--vermilion); }
+
+    .tok-risk {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      background: var(--vermilion-wash);
+      color: var(--vermilion);
+      border-bottom: 1px solid var(--vermilion);
+      padding: 1px 5px;
+    }
+    .tok-safe {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      background: var(--pine-wash);
+      color: var(--pine);
+      border-bottom: 1px solid var(--pine);
+      padding: 1px 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--graphite);
+      border-bottom: 2px solid var(--ink);
+    }
+    td.num { font-family: var(--font-mono); }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    /* Calibrated tick-ruler footer (signature motif shared with web app!) */
+    .slide-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(17, 22, 24, 0.16) 0,
+        rgba(17, 22, 24, 0.16) 1px,
+        transparent 1px,
+        transparent 24px
+      );
+      background-position: 0 top;
+      background-size: 100% 6px;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--graphite);
+      position: relative;
+    }
+    .theme-ink .slide-foot {
+      border-top-color: var(--rule-dark);
+      color: rgba(244, 246, 248, 0.72);
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(244, 246, 248, 0.24) 0,
+        rgba(244, 246, 248, 0.24) 1px,
+        transparent 1px,
+        transparent 24px
+      );
+    }
+
+    .progress-line {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      height: 2px;
+      background: var(--pine);
+    }
+    .theme-ink .progress-line { background: var(--vermilion); }
+
+    /* Controls below stage */
+    .controls {
+      width: min(1184px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--glass);
+      border: 1px solid rgba(17, 22, 24, 0.24);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .ctrl-btn:hover { background: var(--ink); color: var(--glass); border-color: var(--ink); }
+    .ctrl-btn.primary { background: var(--pine); border-color: var(--pine); color: var(--glass); }
+    .ctrl-btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+    .notes-panel {
+      width: min(1184px, 100%);
+      margin-top: 16px;
+      background: var(--glass);
+      border-left: 3px solid var(--pine);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 24px;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink);
+      display: none;
+    }
+    .notes-panel.open { display: block; }
+
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 22, 24, 0.95);
+      z-index: 60;
+      display: none;
+      padding: 32px;
+      overflow-y: auto;
+    }
+    .overview-overlay.open { display: block; }
+
+    .overview-grid {
+      max-width: 1184px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .ov-card {
+      background: var(--glass);
+      border: 2px solid transparent;
+      border-radius: 4px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      min-height: 88px;
+    }
+    .ov-card:hover, .ov-card.active { border-color: var(--pine); }
+
+    @media (max-width: 900px) {
+      .deck-stage { aspect-ratio: auto; min-height: 540px; }
+      .slide { position: relative; padding: 32px 24px; }
+      .slide:not(.active) { display: none; }
+      .grid-2, .grid-3, .grid-4, .split-optical { grid-template-columns: 1fr; }
+      .split-bar { height: 2px; width: 100%; }
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background: #ffffff; padding: 0; display: block; }
+      .controls, .notes-panel, .overview-overlay { display: none !important; }
+      .deck-stage { width: 100%; aspect-ratio: auto; border: none; border-radius: 0; overflow: visible; }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+        padding: 56px 64px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-stage" id="deckStage">
+    <!-- Slide 1: Cover (Monolith Carbon Ink) -->
+    <section class="slide theme-ink active" data-title="Cover — SesameLens" data-notes="0:00–0:20 | Welcome reviewers and frame the deck directly around solving a concrete OpenSesame AI & Data Ops problem.">
+      <div class="slide-top">
+        <span class="mono" style="font-size:0.9375rem;">OpenSesame AI &amp; Data Ops Internship Pitch</span>
+        <span class="slide-index">01 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h1>SesameLens inspects internal docs before AI turns them into courses.</h1>
+        <p style="font-size:1.18rem;">A working Python CLI, browser analyzer, and 12-week plan answering all three creative project questions.</p>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Candidate</div>
+            <div id="deckName" style="font-size:1.125rem;font-weight:600;margin-top:4px;">[Your Name]</div>
+            <div id="deckSchool" style="font-size:0.9375rem;color:rgba(244,246,248,0.75);margin-top:4px;">[University / Program]</div>
+          </div>
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Target team</div>
+            <div style="font-size:1.125rem;font-weight:600;margin-top:4px;">AI and Data Ops</div>
+            <div style="font-size:0.9375rem;color:rgba(244,246,248,0.75);margin-top:4px;">Workforce Reinvention</div>
+          </div>
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Proof included</div>
+            <div style="font-size:1.125rem;font-weight:600;margin-top:4px;">CLI + live web app</div>
+            <div style="font-size:0.9375rem;color:rgba(244,246,248,0.75);margin-top:4px;">5/5 unit tests · 0 login</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:8.33%;"></span>
+        <span>SesameLens</span>
+        <span>Use arrow keys or Space</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Context -->
+    <section class="slide" data-title="Two products, one gap" data-notes="0:20–0:40 | Ground the pitch in OpenSesame's actual ecosystem: Marketplace (65k+ courses), Simon (<1 hr, 70+ languages), and the 7 Stages of Workforce Reinvention.">
+      <div class="slide-top">
+        <h2>Two flagship products create one crisp pre-flight problem</h2>
+        <span class="slide-index">02 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="col-rule">
+            <div class="big-num">65,000+</div>
+            <h3>Marketplace</h3>
+            <p style="color:var(--graphite);">Courses from 100+ publishers covering compliance, safety, leadership, and AI literacy — ideal for universal foundations.</p>
+          </div>
+          <div class="col-rule pine">
+            <div class="big-num pine">70+</div>
+            <h3>Simon</h3>
+            <p style="color:var(--graphite);">Turns company documents into courses in 1 hour or less, translated for consistent global delivery.</p>
+          </div>
+          <div class="col-rule">
+            <div class="big-num">7 stages</div>
+            <h3>Workforce Reinvention</h3>
+            <p style="color:var(--graphite);">Align, Discover, Govern, Design, Activate, Prove Impact, and Scale &amp; Sustain.</p>
+          </div>
+        </div>
+        <p style="padding-top:20px;border-top:1px solid var(--rule);max-width:72ch;">
+          <strong>The gap:</strong> Teams upload raw SOPs straight into AI course builders — risking leaked sensitive data, rebuilding universal training the Marketplace already has, and shipping English idioms that break translation.
+        </p>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:16.66%;"></span>
+        <span>Context</span>
+        <span>02 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: Q1 Career Fit -->
+    <section class="slide" data-title="Career fit (Q1)" data-notes="0:40–1:05 | Explain why AI and Data Ops (Workforce Reinvention) specifically matches your goals and where this experience leads next.">
+      <div class="slide-top">
+        <h2>Why AI and Data Ops matches where I am headed</h2>
+        <span class="slide-index">03 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="col-rule pine">
+            <h3>Long-term focus</h3>
+            <p id="deckQ1" style="color:var(--graphite);margin-top:8px;">I want to build practical, trustworthy AI workflows that actually help real teams do better work — pairing clean data pipelines, governance, and tools like Claude with human-centered learning.</p>
+            <p style="margin-top:20px;"><strong>3–5 year goal:</strong> <span id="deckQ1Next">Applied AI and Data Ops engineer designing reliable, measurable enterprise adoption systems.</span></p>
+          </div>
+          <div class="col-rule">
+            <h3>How this team connects across OpenSesame</h3>
+            <ul style="color:var(--graphite);">
+              <li><strong>Product &amp; Engineering:</strong> Typed JSON contracts hand off cleanly into Simon pipelines.</li>
+              <li><strong>Curation &amp; Catalog:</strong> Automated tagging pairs internal SOPs with Marketplace paths.</li>
+              <li><strong>Customer Success &amp; Sales:</strong> Fast pre-flight audits clarify rollout plans.</li>
+              <li><strong>Legal &amp; Compliance:</strong> Deterministic redaction protects enterprise trust.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:25%;"></span>
+        <span>Question 1 · Career fit</span>
+        <span>03 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: 12-week plan -->
+    <section class="slide" data-title="12-week summer plan" data-notes="1:05–1:25 | Walk through a realistic 12-week summer roadmap mapped to the 7 Stages and the cross-team Intern AI Hackathon.">
+      <div class="slide-top">
+        <h2>A 12-week plan mapped to your own 7 stages</h2>
+        <span class="slide-index">04 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="col-rule">
+            <div class="mono" style="color:var(--graphite);font-size:0.875rem;margin-bottom:8px;">Weeks 1–3 · Stages 1–2</div>
+            <h3>Align &amp; map</h3>
+            <p style="color:var(--graphite);">Shadow AI &amp; Data Ops and 3 partner teams. Audit data hygiene, guardrails, and bottlenecks.</p>
+            <p class="mono" style="color:var(--pine);font-size:0.875rem;margin-top:16px;">Opportunity matrix</p>
+          </div>
+          <div class="col-rule pine">
+            <div class="mono" style="color:var(--graphite);font-size:0.875rem;margin-bottom:8px;">Weeks 4–6 · Stages 3–4</div>
+            <h3>Prototype safely</h3>
+            <p style="color:var(--graphite);">Ship 1–2 Python/JS + Claude automations with validation, redaction, and user checks.</p>
+            <p class="mono" style="color:var(--pine);font-size:0.875rem;margin-top:16px;">Prototype + eval rubric</p>
+          </div>
+          <div class="col-rule vermilion">
+            <div class="mono" style="color:var(--graphite);font-size:0.875rem;margin-bottom:8px;">Weeks 7–9 · Stage 5</div>
+            <h3>AI Hackathon</h3>
+            <p style="color:var(--graphite);">Team up across intern departments to pitch, build, and present a working prototype.</p>
+            <p class="mono" style="color:var(--vermilion);font-size:0.875rem;margin-top:16px;">Live hackathon demo</p>
+          </div>
+          <div class="col-rule">
+            <div class="mono" style="color:var(--graphite);font-size:0.875rem;margin-bottom:8px;">Weeks 10–12 · Stages 6–7</div>
+            <h3>Prove &amp; sustain</h3>
+            <p style="color:var(--graphite);">Measure time saved, edit distance, and error catches. Write SOPs that outlive summer.</p>
+            <p class="mono" style="color:var(--pine);font-size:0.875rem;margin-top:16px;">Impact playbook</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:33.33%;"></span>
+        <span>Question 1 · Roadmap</span>
+        <span>04 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Q2 Core Values & STAR -->
+    <section class="slide" data-title="Values and STAR story (Q2)" data-notes="1:25–1:50 | Answer Question 2 through Care, Growth mindset, and Collaboration plus your real personal STAR story.">
+      <div class="slide-top">
+        <h2>Core values backed by verifiable work</h2>
+        <span class="slide-index">05 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="col-rule pine">
+            <h3>Care</h3>
+            <p style="color:var(--graphite);">Respect learner safety and sensitive data. Deterministic PII masking and human approval come before generation speed.</p>
+          </div>
+          <div class="col-rule pine">
+            <h3>Growth mindset</h3>
+            <p style="color:var(--graphite);">When unit tests missed "boiling the ocean", I upgraded matching to regex inflections and strict word boundaries.</p>
+          </div>
+          <div class="col-rule pine">
+            <h3>Collaboration</h3>
+            <p style="color:var(--graphite);">Shipped the same engine as a CLI for ops, a browser workbench for SMEs, and this deck for stakeholders.</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--rule);padding-top:20px;">
+          <h3 id="deckStrengthTitle" style="margin-bottom:12px;">Signature strength: Turning ambiguity into repeatable systems</h3>
+          <div class="grid-4" style="font-size:0.9375rem;">
+            <div><div class="mono" style="color:var(--pine);font-size:0.875rem;">Situation</div><span id="deckStarS">[Add real situation]</span></div>
+            <div><div class="mono" style="color:var(--pine);font-size:0.875rem;">Task</div><span id="deckStarT">[Add your goal]</span></div>
+            <div><div class="mono" style="color:var(--pine);font-size:0.875rem;">Action</div><span id="deckStarA">[Add what you built]</span></div>
+            <div><div class="mono" style="color:var(--pine);font-size:0.875rem;">Result</div><span id="deckStarR">[Add measured outcome]</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:41.66%;"></span>
+        <span>Question 2 · Strengths</span>
+        <span>05 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: 6-Layer Ops Stack -->
+    <section class="slide" data-title="Guardrails before prompts" data-notes="1:50–2:10 | Show how you think about operational reliability rather than prompt-only prototypes.">
+      <div class="slide-top">
+        <h2>My Data Ops principle: guardrails before prompts</h2>
+        <span class="slide-index">06 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <div class="ledger-row"><span class="mono" style="color:var(--pine);">Layer 01</span><span><strong>Input hygiene:</strong> Normalize markdown, split sections, and flag thin drafts under 150 words.</span></div>
+          <div class="ledger-row"><span class="mono" style="color:var(--vermilion);">Layer 02</span><span><strong>Deterministic redaction:</strong> Mask SSNs, API keys, emails, phones, internal IPs, and dollar totals pre-LLM.</span></div>
+          <div class="ledger-row"><span class="mono" style="color:var(--pine);">Layer 03</span><span><strong>Typed contracts:</strong> Emit versioned <code>sesamelens.v1</code> JSON instead of fragile prose output.</span></div>
+          <div class="ledger-row"><span class="mono" style="color:var(--pine);">Layer 04</span><span><strong>Grounded generation:</strong> Quote policy sentences verbatim for every generated quiz item.</span></div>
+          <div class="ledger-row"><span class="mono" style="color:var(--pine);">Layer 05</span><span><strong>Human review:</strong> Suggest rewrites and course splits for SME approval — never silent auto-publishing.</span></div>
+          <div class="ledger-row"><span class="mono" style="color:var(--pine);">Layer 06</span><span><strong>Eval rubric:</strong> Score every run with 8 reproducible pass/review checks.</span></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:50%;"></span>
+        <span>Question 2 · Reliability stack</span>
+        <span>06 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: Q3 SesameLens Chapter Divider (Monolith Carbon Ink) -->
+    <section class="slide theme-ink" data-title="SesameLens pipeline (Q3)" data-notes="2:10–2:30 | Introduce SesameLens as a real pre-flight pipeline built specifically for Simon and the OpenSesame Marketplace.">
+      <div class="slide-top">
+        <h2>SesameLens: the pre-flight check before Simon builds</h2>
+        <span class="slide-index">07 / 12</span>
+      </div>
+      <div class="slide-body">
+        <svg viewBox="0 0 880 120" style="width:100%;height:auto;display:block;" role="img" aria-label="SesameLens pipeline">
+          <defs><marker id="wa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f4f6f8"/></marker></defs>
+          <g font-family="Instrument Sans, Segoe UI, sans-serif">
+            <rect x="8" y="20" width="144" height="76" rx="4" fill="none" stroke="rgba(244,246,248,0.4)"/>
+            <text x="80" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Source doc</text>
+            <text x="80" y="75" text-anchor="middle" font-size="12" fill="rgba(244,246,248,0.75)">.md or .txt</text>
+            <line x1="152" y1="58" x2="180" y2="58" stroke="#f4f6f8" stroke-width="1.5" marker-end="url(#wa)"/>
+
+            <rect x="184" y="20" width="152" height="76" rx="4" fill="rgba(180,67,24,0.28)" stroke="#b44318"/>
+            <text x="260" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Redact gate</text>
+            <text x="260" y="75" text-anchor="middle" font-size="12" fill="#f4f6f8">6 risk classes</text>
+            <line x1="336" y1="58" x2="364" y2="58" stroke="#f4f6f8" stroke-width="1.5" marker-end="url(#wa)"/>
+
+            <rect x="368" y="20" width="156" height="76" rx="4" fill="none" stroke="rgba(244,246,248,0.4)"/>
+            <text x="446" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">3 analyzers</text>
+            <text x="446" y="75" text-anchor="middle" font-size="12" fill="rgba(244,246,248,0.75)">7-stage · triage · idioms</text>
+            <line x1="524" y1="58" x2="552" y2="58" stroke="#f4f6f8" stroke-width="1.5" marker-end="url(#wa)"/>
+
+            <rect x="556" y="20" width="146" height="76" rx="4" fill="rgba(14,90,76,0.45)" stroke="#0e5a4c"/>
+            <text x="629" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">sesamelens.v1</text>
+            <text x="629" y="75" text-anchor="middle" font-size="12" fill="#f4f6f8">JSON + 8-pt eval</text>
+            <line x1="702" y1="58" x2="730" y2="58" stroke="#f4f6f8" stroke-width="1.5" marker-end="url(#wa)"/>
+
+            <rect x="734" y="20" width="138" height="76" rx="4" fill="#0e5a4c"/>
+            <text x="803" y="53" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Simon + Mkt</text>
+            <text x="803" y="75" text-anchor="middle" font-size="12" fill="#f4f6f8">Course &amp; quiz</text>
+          </g>
+        </svg>
+        <div class="grid-3">
+          <div class="col-rule"><h3>Python CLI</h3><p>Zero external dependencies. Emits JSON, Markdown, and redacted payloads. 5/5 tests pass.</p></div>
+          <div class="col-rule"><h3>Browser workbench</h3><p>Runs locally with zero login or API key. Seven interactive views plus live file upload.</p></div>
+          <div class="col-rule"><h3>Verified parity</h3><p>Automated Node script confirms CLI and browser JS produce identical outputs across all 4 docs.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:58.33%;"></span>
+        <span>Question 3 · System architecture</span>
+        <span>07 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: 4-doc benchmark -->
+    <section class="slide" data-title="Four-document benchmark" data-notes="2:30–2:55 | Point out real differentiation: Warehouse safety stays 86% custom in Simon, while universal AI literacy pulls 40% from Marketplace.">
+      <div class="slide-top">
+        <h2>Actual CLI results across four enterprise documents</h2>
+        <span class="slide-index">08 / 12</span>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>PII masked</th>
+              <th>Eval gate</th>
+              <th>Simon / Mkt</th>
+              <th>Hrs saved*</th>
+              <th>Lang ready</th>
+              <th>Idioms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>AI Acceptable Use Policy (70 langs)</td><td class="num">7</td><td class="num">7/8 (88%)</td><td class="num">60% / 40%</td><td class="num">7.2</td><td class="num">63/100</td><td class="num">3</td></tr>
+            <tr><td>Warehouse Forklift &amp; AMR SOP (35)</td><td class="num">2</td><td class="num">6/8 (75%)</td><td class="num">86% / 14%</td><td class="num">1.8</td><td class="num">56/100</td><td class="num">2</td></tr>
+            <tr><td>CX Tier-2 AI Copilot Playbook (18)</td><td class="num">3</td><td class="num">6/8 (75%)</td><td class="num">67% / 33%</td><td class="num">5.4</td><td class="num">49/100</td><td class="num">1</td></tr>
+            <tr><td>Finance Expense &amp; AI Policy (12)</td><td class="num">5</td><td class="num">7/8 (88%)</td><td class="num">67% / 33%</td><td class="num">5.4</td><td class="num">67/100</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <p><strong>Triage behaves sensibly:</strong> Site-specific warehouse robotics stays 86% custom in Simon; universal AI literacy routes 40% to Marketplace.</p>
+          <p style="color:var(--graphite);"><strong>Real gaps surfaced:</strong> Warehouse SOP scores 0/100 on Decide &amp; Govern; CX Playbook scores 20/100 on Scale &amp; Sustain. <em>*Editable heuristic: 1.8 hrs/topic.</em></p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:66.66%;"></span>
+        <span>Question 3 · Benchmark</span>
+        <span>08 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: Optical Before / After Proof -->
+    <section class="slide" data-title="Before and after the lens" data-notes="2:55–3:20 | Mirrors the interactive hero loupe! Explain why readiness moves 63 -> 86 (+23): +27 from clearing idioms, -4 as one expanded sentence crosses 26 words.">
+      <div class="slide-top">
+        <h2>Through the lens: two fixes before translation</h2>
+        <span class="slide-index">09 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="split-optical">
+          <div class="split-half">
+            <h3 style="color:var(--vermilion);">Before SesameLens (7/8 eval · 63/100 ready)</h3>
+            <p style="margin-top:16px;line-height:1.85;font-family:var(--font-mono);font-size:0.9375rem;">
+              Never submit <span class="tok-risk">SSN 123-45-6789</span>, <span class="tok-risk">sk-proj-9f8a...9d8e</span>, or <span class="tok-risk">maria.gomez@acme-client.com</span>. Internal IP <span class="tok-risk">10.24.18.92</span> and phone <span class="tok-risk">503-555-0194</span> exposed.<br/><br/>
+              "We should <span class="tok-risk">move the needle</span> without <span class="tok-risk">boiling the ocean</span> or <span class="tok-risk">deep end without a paddle</span>."
+            </p>
+          </div>
+          <div class="split-bar" aria-hidden="true"></div>
+          <div class="split-half after">
+            <h3 style="color:var(--pine);">After SesameLens (8/8 eval · 86/100 ready)</h3>
+            <p style="margin-top:16px;line-height:1.85;font-family:var(--font-mono);font-size:0.9375rem;">
+              Never submit <span class="tok-safe">[REDACTED_SSN]</span>, <span class="tok-safe">[REDACTED_API_KEY]</span>, or <span class="tok-safe">[REDACTED_EMAIL]</span>. Internal IP <span class="tok-safe">[REDACTED_INTERNAL_IP]</span> and phone <span class="tok-safe">[REDACTED_PHONE]</span> masked.<br/><br/>
+              "We should <span class="tok-safe">create measurable progress</span> without <span class="tok-safe">try to solve everything at once</span> or <span class="tok-safe">without preparation or support</span>."
+            </p>
+          </div>
+        </div>
+        <p style="color:var(--graphite);">Net readiness jumps <strong class="mono" style="color:var(--pine);">63 → 86 (+23 pts)</strong>: +27 from clearing 3 idioms, minus 4 because the expanded sentence crosses 26 words and should be split cleanly.</p>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:75%;"></span>
+        <span>Question 3 · Before &amp; after</span>
+        <span>09 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: Honest Tradeoffs -->
+    <section class="slide" data-title="Deterministic v1 vs Claude v2" data-notes="3:20–3:45 | Be transparent about what works deterministically today and where Claude adds real value next.">
+      <div class="slide-top">
+        <h2>What runs today versus where Claude plugs in next</h2>
+        <span class="slide-index">10 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="col-rule pine">
+            <h3>Deterministic today (v1)</h3>
+            <ul>
+              <li>Regex PII and secret masking across 6 classes</li>
+              <li>Inflected idiom detection and plain rewrites</li>
+              <li>Word-boundary 7-stage scoring</li>
+              <li>Minute-balanced outlines and verbatim quiz citations</li>
+              <li>Python unit tests and browser JS parity checks</li>
+            </ul>
+          </div>
+          <div class="col-rule vermilion">
+            <h3>Known limits and v2 upgrades</h3>
+            <ul>
+              <li>Regex misses free-text names — add NER / Presidio</li>
+              <li>Keywords miss synonyms — add Marketplace embeddings</li>
+              <li>Currency rule flags benign thresholds like <code>$250.00</code></li>
+              <li>Claude post-redaction: richer distractors and tone adaptation with SME review</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:83.33%;"></span>
+        <span>Question 3 · Honest tradeoffs</span>
+        <span>10 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: Future of Learning and Work -->
+    <section class="slide" data-title="Where AI takes learning and work" data-notes="3:45–4:00 | Answer the second half of Question 3: what excites you about the future of AI in learning and work.">
+      <div class="slide-top">
+        <h2>What excites me about where AI is taking learning</h2>
+        <span class="slide-index">11 / 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="col-rule">
+            <div class="big-num">01</div>
+            <h3>Living documentation</h3>
+            <p style="color:var(--graphite);">Training no longer goes stale after a policy change. AI turns updated SOPs into localized refreshers in under an hour.</p>
+          </div>
+          <div class="col-rule pine">
+            <div class="big-num pine">02</div>
+            <h3>More time for judgment</h3>
+            <p style="color:var(--graphite);">When tools absorb formatting and localization chores, teams invest more energy in empathy, coaching, and complex decisions.</p>
+          </div>
+          <div class="col-rule">
+            <div class="big-num">03</div>
+            <h3>Trust wins the category</h3>
+            <p style="color:var(--graphite);">The strongest platforms will not just generate fastest — they will handle customer data safely and prove measurable ROI.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:91.66%;"></span>
+        <span>Question 3 · Future perspective</span>
+        <span>11 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 12: Closing (Monolith Carbon Ink) -->
+    <section class="slide theme-ink" data-title="Closing and links" data-notes="4:00–4:15 | Thank reviewers clearly and point to the zero-login web workbench and source files.">
+      <div class="slide-top">
+        <span class="mono" style="font-size:0.9375rem;">Thank you for reviewing</span>
+        <span class="slide-index">12 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h1>Build fast, verify honestly, keep humans accountable.</h1>
+        <p style="font-size:1.125rem;">Try SesameLens live on any internal policy or inspect the Python CLI and automated checks.</p>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Interactive app</div>
+            <div style="margin-top:6px;"><a href="../web/index.html" style="color:#ffffff;font-weight:600;">Open live analyzer</a></div>
+          </div>
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Source &amp; tests</div>
+            <div class="mono" style="margin-top:6px;font-size:0.9375rem;">sesamelens-cli/ · 5/5 passing</div>
+          </div>
+          <div class="col-rule">
+            <div class="mono" style="font-size:0.875rem;color:rgba(244,246,248,0.68);">Contact</div>
+            <div id="deckEmail" style="margin-top:6px;font-size:0.9375rem;">you@example.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="progress-line" style="width:100%;"></span>
+        <span id="deckFooterOwner">[Your Name] · OpenSesame AI Intern</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" id="prevBtn" type="button">Previous</button>
+      <span class="mono" id="slideCounter" style="min-width:68px;text-align:center;">01 / 12</span>
+      <button class="ctrl-btn primary" id="nextBtn" type="button">Next slide</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" id="notesBtn" type="button">Speaker notes (N)</button>
+      <button class="ctrl-btn" id="gridBtn" type="button">All slides (G)</button>
+      <button class="ctrl-btn" id="fsBtn" type="button">Fullscreen (F)</button>
+      <button class="ctrl-btn" type="button" onclick="window.print()">Save PDF</button>
+      <a class="ctrl-btn" href="../web/index.html">Live analyzer</a>
+    </div>
+  </div>
+
+  <div class="notes-panel" id="notesPanel"></div>
+
+  <div class="overview-overlay" id="overviewOverlay" aria-label="Slide overview">
+    <div style="max-width:1184px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#fff;">
+      <h2 style="color:#fff;">All 12 slides</h2>
+      <button class="ctrl-btn" id="closeOverview" type="button">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let idx = 0;
+
+      // Sync optional localStorage profile edits from web/index.html
+      try {
+        const raw = localStorage.getItem("opensesame_ai_intern_profile_v1");
+        if (raw) {
+          const p = JSON.parse(raw);
+          const map = {
+            deckName: p.name,
+            deckSchool: `${p.school || ""} · ${p.term || "Summer Internship"}`,
+            deckQ1: p.q1Summary,
+            deckQ1Next: p.q1NextStep,
+            deckStrengthTitle: `Signature strength: ${p.q2StrengthTitle || ""}`,
+            deckStarS: p.q2StarS,
+            deckStarT: p.q2StarT,
+            deckStarA: p.q2StarA,
+            deckStarR: p.q2StarR,
+            deckEmail: p.email,
+            deckFooterOwner: `${p.name || "[Your Name]"} · OpenSesame AI Intern`
+          };
+          Object.entries(map).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el && val) el.textContent = val;
+          });
+        }
+      } catch (_e) {}
+
+      const counter = document.getElementById("slideCounter");
+      const notesPanel = document.getElementById("notesPanel");
+      const overview = document.getElementById("overviewOverlay");
+      const ovGrid = document.getElementById("overviewGrid");
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function renderOverview() {
+        ovGrid.innerHTML = slides
+          .map(
+            (s, i) => `
+          <button type="button" class="ov-card ${i === idx ? "active" : ""}" data-go="${i}">
+            <div class="mono" style="font-size:0.875rem;color:var(--pine);">${pad(i + 1)} / ${slides.length}</div>
+            <div style="font-weight:600;color:var(--ink);margin-top:6px;">${s.dataset.title || `Slide ${i + 1}`}</div>
+          </button>`
+          )
+          .join("");
+        ovGrid.querySelectorAll("[data-go]").forEach((el) =>
+          el.addEventListener("click", () => {
+            show(Number(el.dataset.go));
+            overview.classList.remove("open");
+          })
+        );
+      }
+
+      function show(nextIdx) {
+        idx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        counter.textContent = `${pad(idx + 1)} / ${slides.length}`;
+        notesPanel.innerHTML = `<strong>Notes (${pad(idx + 1)}/${slides.length}):</strong> ${slides[idx].dataset.notes || ""}`;
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", () => show(idx - 1));
+      document.getElementById("nextBtn").addEventListener("click", () => show(idx + 1));
+      document.getElementById("notesBtn").addEventListener("click", () => notesPanel.classList.toggle("open"));
+      document.getElementById("gridBtn").addEventListener("click", () => {
+        renderOverview();
+        overview.classList.toggle("open");
+      });
+      document.getElementById("closeOverview").addEventListener("click", () => overview.classList.remove("open"));
+      document.getElementById("fsBtn").addEventListener("click", () => {
+        const el = document.getElementById("deckStage");
+        if (!document.fullscreenElement) el.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(idx + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+        else if (e.key.toLowerCase() === "n") notesPanel.classList.toggle("open");
+        else if (e.key.toLowerCase() === "g") { renderOverview(); overview.classList.toggle("open"); }
+        else if (e.key.toLowerCase() === "f") {
+          const el = document.getElementById("deckStage");
+          if (!document.fullscreenElement) el.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        } else if (e.key === "Escape") overview.classList.remove("open");
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>
