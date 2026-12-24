@@ -3,7 +3,6 @@
 
   const DATA = window.OS_PROJECT_DATA;
   const ENGINE = window.SesameLensEngine;
-  const STORAGE_KEY = "opensesame_ai_intern_profile_v1";
 
   const ICONS = {
     shield: '<svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3.2-2.1 5.8-5 7-2.9-1.2-5-3.8-5-7v-4L8 1.5z"/></svg>',
@@ -18,7 +17,7 @@
   };
 
   const state = {
-    profile: loadProfile(),
+    profile: DATA.defaultProfile,
     selectedTeamIndex: 0,
     selectedRoadmapIndex: 0,
     selectedStackIndex: 0,
@@ -34,22 +33,6 @@
     uploadError: null,
     quizChoices: {}
   };
-
-  function loadProfile() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return Object.assign({}, DATA.defaultProfile, JSON.parse(saved));
-    } catch (_err) {}
-    return Object.assign({}, DATA.defaultProfile);
-  }
-
-  function saveProfile(profile) {
-    state.profile = profile;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch (_err) {}
-    renderProfile();
-  }
 
   function downloadFile(filename, content, mime) {
     const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
@@ -70,7 +53,6 @@
 
   function renderProfile() {
     const p = state.profile;
-    const isDraft = p.isDraft || [p.name, p.school, p.term, p.email, p.q1Summary, p.q1NextStep, p.q2StrengthTitle, p.q2StarS, p.q2StarT, p.q2StarA, p.q2StarR, p.q3Motivation].some((value) => !value || /\[(?:your|replace|draft)/i.test(value));
     setText("profileName", p.name);
     setText("profileSchool", `${p.school} · ${p.term}`);
     setText("q1SummaryText", p.q1Summary);
@@ -93,9 +75,6 @@
     const ghLink = document.getElementById("profileGitHubLink");
     if (ghLink) ghLink.href = p.github || "#";
 
-    document.querySelectorAll(".js-draft-badge").forEach((el) => {
-      el.style.display = isDraft ? "" : "none";
-    });
   }
 
   /* Optical Calibration Lens (Hero memorable element) */
@@ -157,34 +136,6 @@
         toggle.setAttribute("aria-expanded", "false");
       })
     );
-  }
-
-  /* Drawer */
-  function openDrawer() {
-    const p = state.profile;
-    document.getElementById("inpName").value = p.name;
-    document.getElementById("inpHeadline").value = p.headline;
-    document.getElementById("inpSchool").value = p.school;
-    document.getElementById("inpTerm").value = p.term;
-    document.getElementById("inpEmail").value = p.email;
-    document.getElementById("inpLinkedIn").value = p.linkedin;
-    document.getElementById("inpGitHub").value = p.github;
-    document.getElementById("inpQ1").value = p.q1Summary;
-    document.getElementById("inpQ1Next").value = p.q1NextStep;
-    document.getElementById("inpStrengthTitle").value = p.q2StrengthTitle;
-    document.getElementById("inpStarS").value = p.q2StarS;
-    document.getElementById("inpStarT").value = p.q2StarT;
-    document.getElementById("inpStarA").value = p.q2StarA;
-    document.getElementById("inpStarR").value = p.q2StarR;
-    document.getElementById("inpQ3").value = p.q3Motivation;
-    document.getElementById("drawerBackdrop").classList.add("open");
-    document.getElementById("profileDrawer").classList.add("open");
-    document.getElementById("inpName").focus();
-  }
-
-  function closeDrawer() {
-    document.getElementById("drawerBackdrop").classList.remove("open");
-    document.getElementById("profileDrawer").classList.remove("open");
   }
 
   /* Q1 Teams */
@@ -1102,52 +1053,6 @@ Rules: (1) Never invent thresholds, contacts, or penalties not in the text.
     });
   }
 
-  function bindDrawer() {
-    document.getElementById("btnOpenCustomizer")?.addEventListener("click", openDrawer);
-    document.getElementById("btnBannerCustomize")?.addEventListener("click", openDrawer);
-    document.getElementById("btnEditStar")?.addEventListener("click", openDrawer);
-    document.getElementById("btnCloseDrawer")?.addEventListener("click", closeDrawer);
-    document.getElementById("drawerBackdrop")?.addEventListener("click", closeDrawer);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
-    });
-
-    document.getElementById("btnSaveProfile")?.addEventListener("click", () => {
-      saveProfile({
-        isDraft: false,
-        name: document.getElementById("inpName").value.trim() || DATA.defaultProfile.name,
-        headline: document.getElementById("inpHeadline").value.trim(),
-        school: document.getElementById("inpSchool").value.trim(),
-        term: document.getElementById("inpTerm").value.trim(),
-        email: document.getElementById("inpEmail").value.trim(),
-        linkedin: document.getElementById("inpLinkedIn").value.trim(),
-        github: document.getElementById("inpGitHub").value.trim(),
-        q1Summary: document.getElementById("inpQ1").value.trim(),
-        q1NextStep: document.getElementById("inpQ1Next").value.trim(),
-        q2StrengthTitle: document.getElementById("inpStrengthTitle").value.trim(),
-        q2StarS: document.getElementById("inpStarS").value.trim(),
-        q2StarT: document.getElementById("inpStarT").value.trim(),
-        q2StarA: document.getElementById("inpStarA").value.trim(),
-        q2StarR: document.getElementById("inpStarR").value.trim(),
-        q3Motivation: document.getElementById("inpQ3").value.trim()
-      });
-      closeDrawer();
-    });
-
-    document.getElementById("btnResetProfile")?.addEventListener("click", () => {
-      saveProfile(Object.assign({}, DATA.defaultProfile));
-      openDrawer();
-    });
-
-    document.getElementById("btnExportProfile")?.addEventListener("click", () => {
-      downloadFile(
-        "opensesame-profile.json",
-        JSON.stringify(state.profile, null, 2),
-        "application/json;charset=utf-8"
-      );
-    });
-  }
-
   function initScrollSpy() {
     const links = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
     const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
@@ -1175,7 +1080,6 @@ Rules: (1) Never invent thresholds, contacts, or penalties not in the text.
     renderReliabilityStack();
     syncWorkbenchInputs();
     bindWorkbench();
-    bindDrawer();
     initScrollSpy();
     runAnalysis(false);
   });

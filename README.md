@@ -7,7 +7,7 @@ An end-to-end, authentic creative project package built for the **OpenSesame AI 
 3. **Working Python CLI + Unit Tests** (`sesamelens-cli/sesamelens.py`) — zero-dependency Python standard-library engine with `sesamelens.v1` versioned structured JSON, reproducible markdown reports, PII redaction output, and unit tests.
 4. **Engineering Spec, Video Script & Submission Checklist** (`docs/`) — complete architecture doc, 4:15 video script (under the 5-minute limit), real generated CLI artifacts for 4 sample enterprise documents, and hosting QA steps.
 
-> **Authenticity Note:** All personal fields (your name, school, email, links, and STAR story) are clearly marked as `[Draft]` placeholders so nothing is fabricated. Click **Customize** inside `web/index.html` to preview your real experience. Changes are saved only in that browser; update the defaults as described in the submission checklist before publishing. The deck can read the local profile when served from the same origin.
+[Live demo](https://sesamelens.vercel.app) · [Slide deck](https://sesamelens.vercel.app/presentation/deck.html) · Asadullah Mansoor, FAST-NUCES Lahore
 
 ---
 
@@ -67,7 +67,7 @@ python sesamelens.py ..\sample-docs\ai-acceptable-use-policy.md --minutes 15 --l
 | Guide Question | Web App Section | Deck Slides | Proof / Artifact |
 |---|---|---|---|
 | **Q1:** How does OpenSesame fit your career journey & goals? | `#q1` (16-team explorer + 12-week roadmap) | Slides 2–4 | Mapped to AI & Data Ops + Intern AI Hackathon |
-| **Q2:** What strengths, skills, or perspectives do you bring? | `#q2` & `#values` (STAR card + 6-layer stack + 7 traits) | Slides 5–6 | Care, Growth mindset, Collaboration + editable STAR |
+| **Q2:** What strengths, skills, or perspectives do you bring? | `#q2` & `#values` (STAR card + 6-layer stack + 7 traits) | Slides 5–6 | Care, Growth mindset, Collaboration + telemetry pipeline case study |
 | **Q3:** Show something you built with AI + future of learning & work | `#q3` (7-tab live SesameLens workbench) | Slides 7–11 | Working CLI + live browser app + 4-doc benchmark |
 
 ---

@@ -3,30 +3,23 @@
 
 window.OS_PROJECT_DATA = {
   defaultProfile: {
-    isDraft: true,
-    name: "[Your Name]",
-    headline: "Aspiring AI & Data Ops Intern",
-    school: "[Your University / Program & Grad Year]",
-    location: "[Your City, State / Remote-Ready]",
-    term: "Summer Internship",
-    email: "you@example.com",
-    linkedin: "https://linkedin.com/in/your-handle",
-    github: "https://github.com/your-handle",
-    q1Summary:
-      "I want to build practical, trustworthy AI workflows that actually help real teams do better work — not just impressive demos that sit on a shelf. OpenSesame's AI and Data Ops (Workforce Reinvention) team sits right at the intersection I care about most: pairing clean data pipelines, governance, and everyday AI tools like Claude with human-centered learning across 65,000+ Marketplace courses and Simon.",
-    q1NextStep:
-      "Over the next 3–5 years, I aim to grow into an Applied AI / Data Ops Engineer focused on enterprise AI adoption, evaluation frameworks, and human-in-the-loop tooling — taking what I learn helping OpenSesame scale internally and helping customers reinvent their workforces responsibly.",
-    q2StrengthTitle: "Turning messy ambiguity into testable, repeatable systems",
-    q2StarS:
-      "[Replace with a real situation: e.g., a class project, campus org, or prior job where a workflow was messy, manual, or slow and people kept getting inconsistent results.]",
-    q2StarT:
-      "[Replace with your task: e.g., I needed to standardize inputs and automate the repetitive steps without breaking trust or skipping review checks.]",
-    q2StarA:
-      "[Replace with what you built/did: e.g., mapped the process, cleaned the data schema, wrote a lightweight script/automation with clear guardrails, and documented it so teammates could reuse it.]",
-    q2StarR:
-      "[Replace with your measurable result: e.g., cut manual turnaround time by X%, caught Y errors early, and onboarded Z teammates onto the new workflow.]",
-    q3Motivation:
-      "Before putting an internal policy or SOP into an AI course builder like Simon, teams need clean, redacted, translation-ready inputs — and they should not rebuild universal training that already lives in OpenSesame's 65,000+ course Marketplace. I built SesameLens (a working Python CLI + zero-dependency browser workbench) to solve that exact pre-flight gap."
+    "isDraft": false,
+    "name": "Asadullah Mansoor",
+    "headline": "Computer science student focused on AI evaluation and data engineering",
+    "school": "BS Computer Science · FAST-NUCES Lahore · Expected 2028",
+    "location": "Lahore, Pakistan",
+    "term": "Summer Internship",
+    "email": "au97888@gmail.com",
+    "linkedin": "https://linkedin.com/in/asadullah-mansoor-368871432",
+    "github": "https://github.com/AsadullahMansoor",
+    "q1Summary": "At Foodpanda, I reviewed AI-assisted replies for clarity and accuracy. That experience shaped the question I brought to SesameLens. When AI turns a policy into a lesson, how can the reviewer tell which rule supports each quiz answer? At OpenSesame, I want to help course authors trace those answers back to the source.",
+    "q1NextStep": "I want to become a data engineer who builds evaluation tools for AI products. I’d start by measuring how often reviewers catch unsupported claims and how long each review takes.",
+    "q2StrengthTitle": "Keeping a live dashboard responsive under load",
+    "q2StarS": "My Python telemetry project fed a live dashboard with a continuous stream of readings.",
+    "q2StarT": "I needed to keep the dashboard up to date while limiting how much data waited in memory.",
+    "q2StarA": "I split the pipeline into four stages and used four parallel workers. I slowed incoming data when workers fell behind and summarized readings over a sliding window.",
+    "q2StarR": "The pipeline processed over 50,000 records at 450–500 records per second while using less than 180 MB of memory.",
+    "q3Motivation": "I built SesameLens to help a course author review a policy before using it in Simon. Try a sample, inspect what the scan masked, then open the quiz to compare each answer with the original rule."
   },
 
   sampleDocs: {
