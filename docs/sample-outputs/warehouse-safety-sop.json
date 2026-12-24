@@ -1,0 +1,315 @@
+{
+  "schema_version": "sesamelens.v1",
+  "generated_at_utc": "2026-12-23T20:37:19.696298+00:00",
+  "engine_mode": "deterministic_preflight_stdlib",
+  "document": {
+    "title": "Global Warehouse Forklift & Autonomous Robotics Safety SOP",
+    "department": "Global EHS & Ops",
+    "word_count": 391,
+    "section_count": 7,
+    "target_course_minutes": 20
+  },
+  "data_governance_pii": {
+    "total_sensitive_tokens": 2,
+    "findings": [
+      {
+        "category": "email",
+        "severity": "high",
+        "count": 1,
+        "samples_masked": [
+          "eh...le"
+        ]
+      },
+      {
+        "category": "phone",
+        "severity": "medium",
+        "count": 1,
+        "samples_masked": [
+          "50...48"
+        ]
+      }
+    ],
+    "redacted_preview_chars": 2667
+  },
+  "workforce_reinvention_7_stages": [
+    {
+      "stage": "Align & Prepare",
+      "description": "Executive mandate, foundational AI literacy, and readiness",
+      "score": 20,
+      "status": "gap",
+      "matched_signals": [
+        "scope"
+      ]
+    },
+    {
+      "stage": "Discover Use Cases",
+      "description": "Role-specific AI opportunities and task candidates",
+      "score": 40,
+      "status": "partial",
+      "matched_signals": [
+        "detect",
+        "assist"
+      ]
+    },
+    {
+      "stage": "Decide & Govern",
+      "description": "Compliance guardrails, PII protection, escalation, and policies",
+      "score": 0,
+      "status": "gap",
+      "matched_signals": []
+    },
+    {
+      "stage": "Design Workflows",
+      "description": "Human+AI handoffs, checklists, triage steps, and controls",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "verify",
+        "checklist",
+        "step",
+        "procedure",
+        "sop",
+        "inspect"
+      ]
+    },
+    {
+      "stage": "Activate & Train",
+      "description": "Role-based training, huddles, SOP enablement, and rollout",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "training",
+        "huddle",
+        "certification",
+        "translation"
+      ]
+    },
+    {
+      "stage": "Prove Impact",
+      "description": "Metrics, ROI, SLAs, QA scorecards, and adoption tracking",
+      "score": 80,
+      "status": "strong",
+      "matched_signals": [
+        "metric",
+        "track",
+        "rate",
+        "trir"
+      ]
+    },
+    {
+      "stage": "Scale & Sustain",
+      "description": "Continuous improvement, periodic reviews, and global sustainment",
+      "score": 100,
+      "status": "strong",
+      "matched_signals": [
+        "continuous",
+        "update",
+        "sustain",
+        "regions",
+        "global",
+        "version"
+      ]
+    }
+  ],
+  "build_vs_buy_triage": {
+    "recommended_split_percent": {
+      "build_custom_in_simon": 86,
+      "source_from_marketplace": 14
+    },
+    "estimated_sme_hours_saved": 1.8,
+    "formula_note": "1.8 SME authoring hours saved per universal topic sourced from Marketplace instead of rebuilt.",
+    "simon_custom_modules": [
+      {
+        "section_title": "Global Warehouse Forklift & Autonomous Robotics Safety SOP",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 13
+      },
+      {
+        "section_title": "1. Scope and Safety Principle",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 53
+      },
+      {
+        "section_title": "2. Pre-Shift Inspection Procedure",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 76
+      },
+      {
+        "section_title": "4. Hazard Escalation and AI Vision Alerts",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 64
+      },
+      {
+        "section_title": "5. Shift Handover and Continuous Training",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 53
+      },
+      {
+        "section_title": "6. Key Safety Metrics",
+        "reason": "Company-specific rules, thresholds, tools, or escalation ownership",
+        "word_count": 29
+      }
+    ],
+    "marketplace_recommendations": [
+      {
+        "topic": "Workplace Safety & EHS",
+        "marketplace_category": "Safety & Operations",
+        "signals": [
+          "forklift",
+          "warehouse",
+          "fire exit",
+          "vest",
+          "hydraulic",
+          "industrial truck",
+          "trir",
+          "near-miss"
+        ],
+        "rationale": "Core OSHA/EHS fundamentals belong in Marketplace; only site-specific AMR lanes need Simon."
+      }
+    ]
+  },
+  "localization_audit": {
+    "target_languages": 35,
+    "readiness_score": 56,
+    "idiom_flags": [
+      {
+        "phrase": "cut corners",
+        "matched_text": "cut corners",
+        "suggested_plain_rewrite": "skip required steps"
+      },
+      {
+        "phrase": "wing it",
+        "matched_text": "wing it",
+        "suggested_plain_rewrite": "improvise without following the procedure"
+      }
+    ],
+    "long_sentence_count": 4,
+    "long_sentence_examples": [
+      "Scope and Safety Principle\nThis standard operating procedure applies to all warehouse associates, forklift operators, robotics technicians, and site supervisors across North America, Europe, Latin America, and APAC fulfillment hubs.",
+      "Hazard Escalation and AI Vision Alerts\nOur warehouse pilot uses AI camera alerts to detect blocked fire exits, tipped pallets, and missing high-visibility vests in real time."
+    ],
+    "acronyms_to_define_in_glossary": [
+      "AMR",
+      "APAC",
+      "EHS",
+      "OF",
+      "OPS-118",
+      "OUT",
+      "TRIR"
+    ],
+    "translation_effort_note": "Pre-clearing 2 idiom(s) and defining 7 acronym(s) avoids rework across 35 target language(s) in Simon."
+  },
+  "simon_blueprint": {
+    "target_minutes": 20,
+    "modules": [
+      {
+        "module": 1,
+        "title": "Global Warehouse Forklift & Autonomous Robotics Safety SOP",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 2,
+        "title": "1. Scope and Safety Principle",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 3,
+        "title": "2. Pre-Shift Inspection Procedure",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 4,
+        "title": "3. Sharing Aisles with Autonomous Mobile Robots (AMRs)",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      },
+      {
+        "module": 5,
+        "title": "4. Hazard Escalation and AI Vision Alerts",
+        "minutes": 4,
+        "delivery": "Simon Interactive Micro-Module"
+      }
+    ],
+    "grounded_quiz_items": [
+      {
+        "id": "Q1",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Every operator must hold an active certification before operating powered industrial trucks or entering autonomous mobile robot (AMR) lanes.",
+        "correct_option": "Follow the stated rule: Every operator must hold an active certification before operating powered industrial trucks or entering autonomous mobile robot (AMR) lanes.",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q2",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Do not step over moving sensor zones or place cardboard cartons on lidar reflectors.",
+        "correct_option": "Follow the stated rule: Do not step over moving sensor zones or place cardboard cartons on lidar reflectors.",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      },
+      {
+        "id": "Q3",
+        "prompt": "According to this document, which action correctly follows the policy?",
+        "source_rule_grounded": "Always assume the robot cannot predict sudden lateral movement from distracted pedestrians carrying tall loads.",
+        "correct_option": "Follow the stated rule: Always assume the robot cannot predict sudden lateral movement from distracted pedestrians carrying tall loads.",
+        "distractors": [
+          "Skip the verification step during busy weeks if a deadline is tight.",
+          "Rely solely on an unreviewed AI draft without confirming ownership."
+        ]
+      }
+    ]
+  },
+  "eval_rubric": {
+    "score": "6/8",
+    "pass_rate_percent": 75,
+    "checks": [
+      {
+        "criterion": "Sensitive Data Scan Performed",
+        "passed": true,
+        "detail": "2 pattern match(es) masked. Scan is incomplete; human review is required before sharing."
+      },
+      {
+        "criterion": "Minimum Source Substance (>=150 words)",
+        "passed": true,
+        "detail": "Document has 391 words."
+      },
+      {
+        "criterion": "Governance Signal Present (Stage 3 >= 50)",
+        "passed": false,
+        "detail": "Verifies guardrails/human accountability exist."
+      },
+      {
+        "criterion": "Impact Measurement Defined (Stage 6 >= 35)",
+        "passed": true,
+        "detail": "Checks for KPIs/SLAs/metrics."
+      },
+      {
+        "criterion": "Cross-Stage Coverage (>=5 of 7 stages)",
+        "passed": true,
+        "detail": "5/7 Workforce Reinvention stages represented."
+      },
+      {
+        "criterion": "Localization Ready (>=75/100)",
+        "passed": false,
+        "detail": "Readiness score: 56/100."
+      },
+      {
+        "criterion": "Grounded Quiz Items Extracted (>=2)",
+        "passed": true,
+        "detail": "Extracted 3 rule-grounded check(s)."
+      },
+      {
+        "criterion": "Deterministic + Reproducible Output",
+        "passed": true,
+        "detail": "Schema contract generated without opaque hallucinated facts."
+      }
+    ]
+  }
+}
