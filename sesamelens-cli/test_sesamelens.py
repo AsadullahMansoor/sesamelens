@@ -11,7 +11,8 @@ class TestSesameLens(unittest.TestCase):
     def test_pii_redaction_masks_all_sensitive_types(self):
         raw = (
             "Email alice@example.com, SSN 123-45-6789, phone 503-555-0199, "
-            "key sk-proj-1234567890abcdef, server 10.20.30.40, total $1,250.00."
+            "key sk-proj-1234567890abcdef, server 10.20.30.40, "
+            "totals $1,250.00 and $5000.00."
         )
         redacted, findings = redact_and_scan(raw)
         self.assertNotIn("alice@example.com", redacted)
@@ -20,7 +21,10 @@ class TestSesameLens(unittest.TestCase):
         self.assertNotIn("sk-proj-1234567890abcdef", redacted)
         self.assertNotIn("10.20.30.40", redacted)
         self.assertNotIn("$1,250.00", redacted)
+        self.assertNotIn("$5000.00", redacted)
         self.assertEqual(len(findings), 6)
+        currency = next(f for f in findings if f.category == "currency_amount")
+        self.assertEqual(currency.count, 2)
 
     def test_all_sample_docs_produce_valid_schema(self):
         files = sorted(SAMPLE_DIR.glob("*.md"))

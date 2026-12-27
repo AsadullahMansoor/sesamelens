@@ -38,7 +38,7 @@
     {
       category: "currency_amount",
       severity: "low",
-      regex: /\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?\b/g,
+      regex: /\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?(?![\d,]|\.\d)\b/g,
       replacement: "[AMOUNT]"
     }
   ];
