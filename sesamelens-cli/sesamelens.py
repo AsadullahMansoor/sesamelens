@@ -64,7 +64,7 @@ PII_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
     (
         "currency_amount",
         "low",
-        re.compile(r"\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?\b"),
+        re.compile(r"\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?(?![\d,]|\.\d)\b"),
         "[AMOUNT]",
     ),
 ]
